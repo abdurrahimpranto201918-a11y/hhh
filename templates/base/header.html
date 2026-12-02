@@ -1,0 +1,12 @@
+{% load static %}
+<header class="topbar">
+  <a href="{% url 'home' %}" class="logo" aria-label="ShopEase হোম">Shop<b>Ease</b></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+    মেনু
+  </button>
+  <nav class="primary-nav" id="primary-nav" aria-label="প্রধান নেভিগেশন">
+    <a href="{% url 'home' %}">হোম</a>
+    <a href="{% url 'product' %}">পণ্য</a>
+    <a href="{% url 'auth' %}">লগইন</a>
+  </nav>
+</header>

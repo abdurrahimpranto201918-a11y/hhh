@@ -1,0 +1,33 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}পণ্য | ShopEase{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/product.css' %}">{% endblock %}
+
+{% block body %}
+<section class="page-section">
+  <div class="section-heading">
+    <p class="eyebrow">আমাদের কালেকশন</p>
+    <h1>সব পণ্য</h1>
+  </div>
+  <div class="product-grid">
+    {% for p in products %}
+      <article class="card">
+        {% if p.image %}
+          <img src="{{ p.image.url }}" alt="{{ p.name }}">
+        {% else %}
+          <div class="image-placeholder" aria-hidden="true">ShopEase</div>
+        {% endif %}
+        <div class="card-content">
+          <p class="category-name">{{ p.category.name }}</p>
+          <h2>{{ p.name }}</h2>
+          {% if p.description %}<p class="description">{{ p.description }}</p>{% endif %}
+          <p class="price">৳{{ p.price }}</p>
+        </div>
+      </article>
+    {% empty %}
+      <p class="empty-state">কোনো পণ্য পাওয়া যায়নি।</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}লগইন | ShopEase{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+
+{% block body %}
+<section class="login-section">
+  <form class="login-card" method="post">
+    {% csrf_token %}
+    <p class="eyebrow">ShopEase-এ স্বাগতম</p>
+    <h1>আপনার অ্যাকাউন্টে লগইন করুন</h1>
+    {% if messages %}
+      <div class="messages" role="status">
+        {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    <label for="username">ইউজারনেম</label>
+    <input id="username" name="username" type="text" autocomplete="username" required>
+    <label for="password">পাসওয়ার্ড</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">লগইন</button>
+  </form>
+</section>
+{% endblock %}

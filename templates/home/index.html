@@ -1,0 +1,14 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}হোম | ShopEase{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/home.css' %}">{% endblock %}
+
+{% block body %}
+<section class="hero">
+  <p class="eyebrow">প্রযুক্তি হোক আরও সহজ</p>
+  <h1>আপনার পছন্দের গ্যাজেট<br>এক জায়গায়</h1>
+  <p class="hero-copy">দৈনন্দিন জীবনের জন্য বেছে নিন মানসম্মত প্রযুক্তি পণ্য।</p>
+  <a href="{% url 'product' %}" class="btn">কেনাকাটা শুরু করুন</a>
+</section>
+{% endblock %}
